@@ -1,0 +1,7 @@
+config BR2_PACKAGE_SHREDOS_ENTERPRISE_GUI
+	bool "ShredOS Enterprise GUI (read-only prototype)"
+	depends on BR2_PACKAGE_FLTK
+	depends on BR2_PACKAGE_XORG7
+	help
+	  Full-screen FLTK storage inventory prototype for ShredOS.
+	  This initial version is read-only and has no erase controls.
