@@ -1,38 +1,36 @@
 # ShredOS Enterprise GUI
 
-A graphical interface project for ShredOS, built on the official
+A graphical interface project for ShredOS, based on the official
 [PartialVolume/shredos.x86_64](https://github.com/PartialVolume/shredos.x86_64)
-Buildroot-based distribution.
+Buildroot distribution.
 
-## Goals
+## Current status
 
-- Boot directly into a polished, full-screen enterprise-style interface.
-- Discover and display storage devices without modifying them.
-- Preserve the existing ShredOS boot and recovery behavior.
-- Integrate with nwipe only through a carefully validated control boundary.
-- Keep destructive erase actions disabled until device identity checks,
-  confirmation flows, and end-to-end tests are complete.
+A first FLTK inventory prototype and Buildroot package skeleton are present on
+`feature/gui-foundation`. This is source code only: it has not yet been
+compiled, integrated into the upstream defconfig, boot-tested, or packaged as
+an ISO.
 
-## Design direction
+## Prototype behavior
 
-Premium enterprise UI: graphite and deep navy surfaces, restrained cyan/blue
-accents, clear typography, device inventory, status indicators, and explicit
-safety messaging.
+- Enumerates block devices through read-only `/sys/block` metadata.
+- Displays kernel device name, model/vendor, capacity and transport where
+  sysfs exposes those attributes.
+- Provides a manual refresh button.
+- Does not execute commands, write to block devices, invoke nwipe, or offer
+  erase controls.
 
-## Planned milestones
+## Build integration still required
 
-1. Inspect the upstream Buildroot configuration and graphics stack.
-2. Add a non-destructive GUI package and boot-to-GUI prototype.
-3. Add storage inventory and stable device identification.
-4. Design and test the nwipe integration and safety controls.
-5. Build and test bootable ISO images on BIOS/UEFI hardware.
-
-## Development status
-
-Project scaffold only. No GUI implementation, Buildroot integration, or bootable
-image has been produced yet.
+The package is not yet sourced from the Buildroot package Kconfig menu and is
+not enabled in `configs/shredos_defconfig`. The shipped ShredOS defconfig and
+init configuration must be reviewed before selecting a graphics backend.
+The existing `nwipe_launcher` and `inittab` must remain unchanged until an
+X server, video/input drivers, startup supervision and fallback path have
+been built and tested.
 
 ## Safety
 
-This project is not yet suitable for production data sanitization. Do not use
-development builds to erase real devices.
+Not suitable for production data sanitization. Never use this prototype to
+erase real devices. Device inventory is informational and does not determine
+whether a device is safe to erase.
