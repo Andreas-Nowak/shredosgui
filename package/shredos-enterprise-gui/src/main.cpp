@@ -2,6 +2,7 @@
 #include <FL/Fl_Box.H>
 #include <FL/Fl_Button.H>
 #include <FL/Fl_Table.H>
+#include <FL/fl_draw.H>
 #include <FL/Fl_Window.H>
 #include <dirent.h>
 #include <fstream>
